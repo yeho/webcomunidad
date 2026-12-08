@@ -3,6 +3,7 @@ import { readdir, readFile, rm, rename } from 'fs/promises'
 import { join } from 'path'
 import MarkdownIt from 'markdown-it'
 import multer from 'multer'
+import createError from 'http-errors'
 
 const md = new MarkdownIt({ html: true })
 
@@ -113,7 +114,7 @@ router.get('/:idPost', async function (req, res, next) {
       data = await readFile(join(process.cwd(), '..', 'posts', `${req.params.idPost}.md`))
     } catch (err) {
       console.log(err)
-      next(404)
+      return next(createError(404))
     }
   }
 
@@ -162,7 +163,7 @@ router.get('/docs/:id', function (req, res, next) {
     })
     .catch((err) => {
       console.log(err)
-      next(404)
+      next(createError(404))
     })
 })
 
